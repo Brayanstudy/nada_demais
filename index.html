@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Pergunta Séria</title>
+    <!-- Importando uma fonte divertida do Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        /* Fundo Animado */
+        body {
+            font-family: 'Fredoka One', cursive;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 10;
+            max-width: 90%;
+            border: 5px solid #fff;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 0px #eee;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka One', cursive;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        #btnNao {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        #btnNao:hover {
+            transform: scale(1.1) rotate(-3deg);
+            background-color: #45a049;
+        }
+
+        #btnSim {
+            background-color: #ff4757;
+            color: white;
+            /* Importante para o movimento */
+            position: relative; 
+        }
+
+        /* Animação de tremor antes de fugir */
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        /* Janela de Parabéns */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            max-width: 80%;
+            border: 5px solid #ff4757;
+        }
+
+        .modal h2 {
+            color: #ff4757;
+            font-size: 3rem;
+            margin: 0;
+        }
+
+        .modal p {
+            font-size: 1.5rem;
+            color: #555;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            background-color: #2f3542;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Confetes */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall linear forwards;
+            z-index: 99;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Você é gay?!?!</h1>
+        <div class="buttons">
+            <button id="btnSim">Sim</button>
+            <button id="btnNao">Não</button>
+        </div>
+    </div>
+
+    <!-- Janela de Parabéns -->
+    <div id="modalParabens" class="modal">
+        <div class="modal-content">
+            <h2>🎉 Parabéns! 🎉</h2>
+            <!-- Texto alterado aqui -->
+            <p>Você não é fresco!</p>
+            <button class="close-btn" onclick="fecharModal()">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        const btnSim = document.getElementById('btnSim');
+        const btnNao = document.getElementById('btnNao');
+        const modal = document.getElementById('modalParabens');
+
+        // Função para mover o botão aleatoriamente
+        function moverBotao() {
+            // Pega a largura e altura da janela
+            const larguraJanela = window.innerWidth;
+            const alturaJanela = window.innerHeight;
+
+            // Calcula uma posição aleatória
+            // Subtraímos 150px para garantir que o botão não saia totalmente da tela
+            const novaLargura = Math.random() * (larguraJanela - 150);
+            const novaAltura = Math.random() * (alturaJanela - 150);
+
+            // Aplica a nova posição
+            btnSim.style.position = 'fixed';
+            btnSim.style.left = novaLargura + 'px';
+            btnSim.style.top = novaAltura + 'px';
+            
+            // Muda a cor aleatoriamente para ficar mais divertido
+            const cores = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502', '#3742fa'];
+            btnSim.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+        }
+
+        // Eventos para Desktop (Mouse)
+        btnSim.addEventListener('mouseover', moverBotao);
+        
+        // Eventos para Celular (Toque)
+        btnSim.addEventListener('touchstart', function(e) {
+            e.preventDefault(); // Impede o clique real
+            moverBotao();
+        });
+
+        // Lógica do botão "Não"
+        btnNao.addEventListener('click', function() {
+            modal.style.display = 'flex';
+            criarConfetes();
+        });
+
+        // Função para fechar a janela
+        function fecharModal() {
+            modal.style.display = 'none';
+        }
+
+        // Sistema de Confetes
+        function criarConfetes() {
+            const cores = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502', '#eccc68'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confete = document.createElement('div');
+                confete.classList.add('confetti');
+                
+                // Posição inicial aleatória no topo
+                confete.style.left = Math.random() * 100 + 'vw';
+                confete.style.top = -10 + 'px';
+                
+                // Cor aleatória
+                confete.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+                
+                // Duração da queda aleatória
+                confete.style.animationDuration = Math.random() * 3 + 2 + 's';
+                
+                document.body.appendChild(confete);
+
+                // Remove o confete do DOM após a animação para não pesar
+                setTimeout(() => {
+                    confete.remove();
+                }, 5000);
+            }
+        }
+    </script>
+</body>
+</html>
